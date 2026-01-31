@@ -1,6 +1,7 @@
+import sys
 import pygame
 from constants import *
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from  asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -49,6 +50,12 @@ def main():
         # update
         for update in updatable:
             update.update(dt)
+
+        for asteroid in asteroids:
+            if player_instance.collides_with(asteroid):
+                log_event("player_hit")
+                print("Gamer Over!")
+                sys.exit()
 
         # draw
         for draw in drawable:
