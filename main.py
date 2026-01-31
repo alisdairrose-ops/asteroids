@@ -17,6 +17,7 @@ def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     scoreboard = pygame.freetype.SysFont("sans", 24)
+    livesboard = pygame.freetype.SysFont("sans", 24)
 
     # Groups
     updatable = pygame.sprite.Group()
@@ -34,11 +35,12 @@ def main():
 
     # instantiate player
     player_instance = Player(
-        SCREEN_WIDTH // 2, # X position
-        SCREEN_HEIGHT // 2, # Y position
+        SCREEN_CENTRE_X, # X position
+        SCREEN_CENTRE_Y, # Y position
         PLAYER_RADIUS # Radius
         )
-    
+    lives = 3
+
     # instantiate asteroid field
     asteroid_field_instance = AsteroidField()
 
@@ -62,9 +64,18 @@ def main():
         for asteroid in asteroids:
             # Check player-asteroid collisions
             if player_instance.collides_with(asteroid):
-                log_event("player_hit")
-                print("Gamer Over!")
-                sys.exit()
+                lives -= 1
+                if lives <= 0:
+                    log_event("player_hit")
+                    print("Gamer Over!")
+                    sys.exit()
+                else:
+                    log_event("player_hit")
+                    # Reset player position
+                    player_instance.position = pygame.Vector2(
+                        SCREEN_CENTRE_X, SCREEN_CENTRE_Y
+                    )
+                    player_instance.velocity = pygame.Vector2(0, 0)
 
             # Check shot-asteroid collisions
             for shot in shots:
@@ -75,6 +86,8 @@ def main():
         
         # Draw score
         scoreboard.render_to(screen, (10, 10), f"Score: {score.points}", "white")
+        # Draw lives
+        livesboard.render_to(screen, (SCREEN_WIDTH - 100, 10), f"Lives: {lives}", "white")
 
         # draw
         for draw in drawable:
