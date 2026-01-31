@@ -1,6 +1,7 @@
 import pygame
 import constants
 from logger import log_state
+import player
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -15,6 +16,13 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    # instantiate player
+    player_instance = player.Player(
+        constants.SCREEN_WIDTH // 2, # X position
+        constants.SCREEN_HEIGHT // 2, # Y position
+        constants.PLAYER_RADIUS # Radius
+        )
+
     # Main game loop
     while True:
         log_state()
@@ -24,6 +32,9 @@ def main():
 
         # set screen background
         screen.fill("black")
+
+        # draw player
+        player_instance.draw(screen)
 
         #refresh screen
         pygame.display.flip()
