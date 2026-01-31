@@ -33,6 +33,9 @@ def main():
         # set screen background
         screen.fill("black")
 
+        # update player
+        player_instance.update(dt)
+        
         # draw player
         player_instance.draw(screen)
 
