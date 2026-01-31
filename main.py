@@ -1,3 +1,4 @@
+import os
 import sys
 import pygame
 from constants import *
@@ -15,7 +16,12 @@ def main():
 
     #initialize pygame
     pygame.init()
+    
+    # Set up display
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    background = pygame.image.load("star_background.jpg")
+    background.convert()
+    background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
     scoreboard = pygame.freetype.SysFont("sans", 24)
     livesboard = pygame.freetype.SysFont("sans", 24)
 
@@ -55,7 +61,7 @@ def main():
                 return
 
         # set screen background
-        screen.fill("black")
+        screen.blit(background, (0, 0))
 
         # update
         for update in updatable:
