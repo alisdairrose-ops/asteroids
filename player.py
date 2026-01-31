@@ -30,3 +30,13 @@ class Player(CircleShape):
             self.rotate(-dt)
         if keys[pygame.K_d]:    # Rotate right
             self.rotate(dt)
+        if keys[pygame.K_w]:    # Move forward
+            self.move(dt)
+        if keys[pygame.K_s]:    # Move backward
+            self.move(-dt)
+    
+    def move(self, dt):
+        unit_vector = pygame.Vector2(0, 1)
+        rotated_vector = unit_vector.rotate(self.rotation)
+        rotated_with_speed_vector = rotated_vector * constants.PLAYER_SPEED * dt
+        self.position += rotated_with_speed_vector
