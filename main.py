@@ -25,7 +25,7 @@ def main():
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
     Shot.containers = (shots, updatable, drawable)
-    
+
     # Delta time clock
     clock = pygame.time.Clock()
     dt = 0
@@ -55,10 +55,18 @@ def main():
             update.update(dt)
 
         for asteroid in asteroids:
+            # Check player-asteroid collisions
             if player_instance.collides_with(asteroid):
                 log_event("player_hit")
                 print("Gamer Over!")
                 sys.exit()
+
+            # Check shot-asteroid collisions
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
 
         # draw
         for draw in drawable:
