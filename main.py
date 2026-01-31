@@ -12,6 +12,11 @@ def main():
     pygame.init()
     screen = pygame.display.set_mode((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
 
+    # Groups
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    player.Player.containers = (updatable, drawable)
+
     # Delta time clock
     clock = pygame.time.Clock()
     dt = 0
@@ -33,11 +38,13 @@ def main():
         # set screen background
         screen.fill("black")
 
-        # update player
-        player_instance.update(dt)
-        
-        # draw player
-        player_instance.draw(screen)
+        # update
+        for update in updatable:
+            update.update(dt)
+
+        # draw
+        for draw in drawable:
+            draw.draw(screen)
 
         #refresh screen
         pygame.display.flip()
