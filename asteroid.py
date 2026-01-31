@@ -3,6 +3,7 @@ from circleshape import CircleShape
 from constants import *
 from logger import log_event
 import random
+from score import Score
 
 class Asteroid(CircleShape):
     def __init__(self, x, y, radius):
@@ -19,9 +20,12 @@ class Asteroid(CircleShape):
     def update(self, dt):
         self.position += self.velocity * dt
     
-    def split(self):
+    def split(self, score):
         # Remove exisisting asteroid
         self.kill()
+
+        # Add score
+        score.add_points(SCORE_PER_ASTEROID * (ASTEROID_MAX_RADIUS // self.radius))
 
         # Only split if above minimum size
         if self.radius <= ASTEROID_MIN_RADIUS:

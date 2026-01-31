@@ -19,3 +19,6 @@ ASTEROID_SPLIT_SPEED_MULTIPLIER = 1.2
 # Shot constants
 SHOT_RADIUS = 5
 PLAYER_SHOOT_SPEED = 500  # pixels per second
+
+# Score constants
+SCORE_PER_ASTEROID = 100

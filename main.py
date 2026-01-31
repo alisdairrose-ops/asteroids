@@ -5,6 +5,7 @@ from logger import log_state, log_event
 from player import Player
 from  asteroid import Asteroid
 from asteroidfield import AsteroidField
+from score import Score
 from shot import Shot
 
 def main():
@@ -15,6 +16,7 @@ def main():
     #initialize pygame
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    scoreboard = pygame.freetype.SysFont("sans", 24)
 
     # Groups
     updatable = pygame.sprite.Group()
@@ -39,6 +41,9 @@ def main():
     
     # instantiate asteroid field
     asteroid_field_instance = AsteroidField()
+
+    # Score
+    score = Score()
 
     # Main game loop
     while True:
@@ -65,8 +70,11 @@ def main():
             for shot in shots:
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
-                    asteroid.split()
+                    asteroid.split(score)
                     shot.kill()
+        
+        # Draw score
+        scoreboard.render_to(screen, (10, 10), f"Score: {score.points}", "white")
 
         # draw
         for draw in drawable:
