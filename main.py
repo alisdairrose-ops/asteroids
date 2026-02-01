@@ -8,6 +8,7 @@ from  asteroid import Asteroid
 from asteroidfield import AsteroidField
 from poweruplives import PowerUpLives
 from powerupspawner import PowerUpSpawner
+from powerupspeed import PowerUpSpeed
 from score import Score
 from shot import Shot
 
@@ -43,6 +44,7 @@ def main():
     AsteroidField.containers = (updatable)
     Shot.containers = (shots, updatable, drawable)
     PowerUpLives.containers = (powerups, updatable, drawable)
+    PowerUpSpeed.containers = (powerups, updatable, drawable)
     PowerUpSpawner.containers = (updatable)
 
     # Delta time clock

@@ -1,14 +1,15 @@
 import pygame
 from powerup import PowerUp
 from constants import *
-from poweruplives import PowerUpLives
 import random
+from poweruplives import PowerUpLives
+from powerupspeed import PowerUpSpeed
 
 class PowerUpSpawner(pygame.sprite.Sprite):
     def __init__(self):
         pygame.sprite.Sprite.__init__(self, self.containers)
         self.spawn_timer = 0.0
-        self.power_ups = [PowerUpLives]
+        self.power_ups = [PowerUpLives, PowerUpSpeed]  # Add other power-up classes here
 
     def update(self, dt):
         self.spawn_timer += dt

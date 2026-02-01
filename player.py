@@ -9,8 +9,11 @@ class Player(CircleShape):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0  # in degrees
         self.cooldown_timer = 0  # time until next shot can be fired
+        self.speed_up_timer = 0  # time remaining for speed power-up
         self.weapon = weapon  # Placeholder for weapon type
         self.lives = PLAYER_START_LIVES
+        self.speed = PLAYER_SPEED
+        self.speed_up_active = False
 
     @property
     def weapon_name(self):
@@ -36,6 +39,13 @@ class Player(CircleShape):
         # Reduce cooldown timer
         self.cooldown_timer -= dt
 
+        # Reduce speed-up timer
+        if self.speed_up_active:
+            self.speed_up_timer -= dt
+        if self.speed_up_timer < 0:
+            self.speed = PLAYER_SPEED
+            self.speed_up_active = False
+
         # Rotate player based on key presses
         if keys[pygame.K_a]:    # Rotate left
             self.rotate(-dt)
@@ -56,7 +66,7 @@ class Player(CircleShape):
     def move(self, dt):
         unit_vector = pygame.Vector2(0, 1)
         rotated_vector = unit_vector.rotate(self.rotation)
-        rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
+        rotated_with_speed_vector = rotated_vector * self.speed * dt
         self.position += rotated_with_speed_vector
 
     def shoot(self):

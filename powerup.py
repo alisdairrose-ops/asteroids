@@ -9,9 +9,10 @@ class PowerUp(pygame.sprite.Sprite):
         else:
             super().__init__()
 
+        self.length = length
         self.position = pygame.Vector2(x, y)
         self.velocity = pygame.Vector2(0, 0)
-        self.rectangle = pygame.Rect(self.position.x, self.position.y, length, length)
+        self.rectangle = pygame.Rect(self.position.x, self.position.y, self.length, self.length)
 
     def draw(self, screen):
         # must override
