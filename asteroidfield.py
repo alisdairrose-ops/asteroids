@@ -2,7 +2,7 @@ import pygame
 import random
 from asteroid import Asteroid
 from constants import *
-
+import math
 
 class AsteroidField(pygame.sprite.Sprite):
     edges = [
@@ -33,7 +33,16 @@ class AsteroidField(pygame.sprite.Sprite):
         self.spawn_timer = 0.0
 
     def spawn(self, radius, position, velocity):
-        asteroid = Asteroid(position.x, position.y, radius)
+        a = 0.0
+        i = 0
+        random_poly = []
+        while a < 360:
+            x = random.randint(int(radius * 0.7), radius) * math.cos(math.radians(a))
+            y = random.randint(int(radius * 0.7), radius) * math.sin(math.radians(a))
+            random_poly.append(pygame.Vector2(x, y))
+            a += random.randint(15,20)
+            i += 1
+        asteroid = Asteroid(position.x, position.y, radius, random_poly)
         asteroid.velocity = velocity
 
     def update(self, dt):

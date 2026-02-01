@@ -10,6 +10,7 @@ LINE_WIDTH = 2
 PLAYER_TURN_SPEED = 300  # degrees per second
 PLAYER_SPEED = 200  # pixels per second
 PLAYER_SHOOT_COOLDOWN_SECONDS = 0.3 # seconds
+PLAYER_START_LIVES = 3
 
 # Asteroid constants
 ASTEROID_MIN_RADIUS = 20
@@ -24,3 +25,14 @@ PLAYER_SHOOT_SPEED = 500  # pixels per second
 
 # Score constants
 SCORE_PER_ASTEROID = 100
+
+# Font constants
+FONTSIZE = 36
+MARGIN_X = 10
+MARGIN_Y = 10
+SPACING_Y = 4
+
+# Power-up constants
+POWER_UP_LIFESPAN_SECONDS = 10.0
+POWER_UP_SPAWN_RATE_SECONDS = 1.0
+POWER_UP_SIZE = 20

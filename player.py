@@ -5,10 +5,16 @@ from constants import *
 from shot import Shot
 
 class Player(CircleShape):
-    def __init__(self, x, y, PLAYER_RADIUS):
+    def __init__(self, x, y, PLAYER_RADIUS, weapon):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0  # in degrees
         self.cooldown_timer = 0  # time until next shot can be fired
+        self.weapon = weapon  # Placeholder for weapon type
+        self.lives = PLAYER_START_LIVES
+
+    @property
+    def weapon_name(self):
+        return self.weapon.__name__
 
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -54,4 +60,4 @@ class Player(CircleShape):
         self.position += rotated_with_speed_vector
 
     def shoot(self):
-        return Shot(self.position.x, self.position.y, self.rotation)
+        return self.weapon(self.position.x, self.position.y, self.rotation)

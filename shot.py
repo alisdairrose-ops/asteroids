@@ -7,7 +7,11 @@ class Shot(CircleShape):
         super().__init__(x, y, SHOT_RADIUS)
         direction = pygame.Vector2(0, 1).rotate(rotation)
         self.velocity = direction * PLAYER_SHOOT_SPEED
+        self.name = "Shot"
 
+    def __name__(self):
+        return self.name
+    
     def draw(self, screen):
         pygame.draw.circle(
             screen, # Surface

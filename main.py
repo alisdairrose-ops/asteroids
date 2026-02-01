@@ -6,6 +6,8 @@ from logger import log_state, log_event
 from player import Player
 from  asteroid import Asteroid
 from asteroidfield import AsteroidField
+from poweruplives import PowerUpLives
+from powerupspawner import PowerUpSpawner
 from score import Score
 from shot import Shot
 
@@ -22,18 +24,26 @@ def main():
     background = pygame.image.load("star_background.jpg")
     background.convert()
     background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
-    scoreboard = pygame.freetype.SysFont("sans", 24)
-    livesboard = pygame.freetype.SysFont("sans", 24)
+    
+    # Player stats
+    score = Score()
+
+    # Fonts
+    font = pygame.freetype.SysFont("sans", FONTSIZE)
+    player_stats_text = ""
 
     # Groups
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
     shots = pygame.sprite.Group()
+    powerups = pygame.sprite.Group()
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
     Shot.containers = (shots, updatable, drawable)
+    PowerUpLives.containers = (powerups, updatable, drawable)
+    PowerUpSpawner.containers = (updatable)
 
     # Delta time clock
     clock = pygame.time.Clock()
@@ -43,19 +53,18 @@ def main():
     player_instance = Player(
         SCREEN_CENTRE_X, # X position
         SCREEN_CENTRE_Y, # Y position
-        PLAYER_RADIUS # Radius
+        PLAYER_RADIUS, # Radius
+        Shot # Shot weapon class
         )
-    lives = 3
 
     # instantiate asteroid field
     asteroid_field_instance = AsteroidField()
-
-    # Score
-    score = Score()
+    power_up_instance = PowerUpSpawner()
 
     # Main game loop
     while True:
         log_state()
+        rendered_fonts = []
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
@@ -70,8 +79,8 @@ def main():
         for asteroid in asteroids:
             # Check player-asteroid collisions
             if player_instance.collides_with(asteroid):
-                lives -= 1
-                if lives <= 0:
+                player_instance.lives -= 1
+                if player_instance.lives <= 0:
                     log_event("player_hit")
                     print("Gamer Over!")
                     sys.exit()
@@ -89,11 +98,27 @@ def main():
                     log_event("asteroid_shot")
                     asteroid.split(score)
                     shot.kill()
+
+            # Check powerup collisions
+            for powerup in powerups:
+                if powerup.collides_with_circle(player_instance):
+                    powerup.effect(player_instance)
+                    powerup.kill()
+
         
-        # Draw score
-        scoreboard.render_to(screen, (10, 10), f"Score: {score.points}", "white")
-        # Draw lives
-        livesboard.render_to(screen, (SCREEN_WIDTH - 100, 10), f"Lives: {lives}", "white")
+        player_stats_text = (f"Score: {score.points}\n"
+                         f"Lives: {player_instance.lives}\n"
+                         f"Weapon: {player_instance.weapon_name}")
+        
+        # Render fonts
+        for i, line in enumerate(player_stats_text.split("\n")):
+            text_surface, text_rect = font.render(line, "white")
+            text_rect.topleft = (MARGIN_X, MARGIN_Y + i * (FONTSIZE + SPACING_Y))
+            rendered_fonts.append((text_surface, text_rect))
+
+        # Draw player stats
+        for text_surface, text_rect in rendered_fonts:
+            screen.blit(text_surface, text_rect)
 
         # draw
         for draw in drawable:
