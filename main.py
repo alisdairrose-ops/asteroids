@@ -7,6 +7,7 @@ from player import Player
 from  asteroid import Asteroid
 from asteroidfield import AsteroidField
 from poweruplives import PowerUpLives
+from powerupshield import PowerUpShield
 from powerupspawner import PowerUpSpawner
 from powerupspeed import PowerUpSpeed
 from score import Score
@@ -45,6 +46,7 @@ def main():
     Shot.containers = (shots, updatable, drawable)
     PowerUpLives.containers = (powerups, updatable, drawable)
     PowerUpSpeed.containers = (powerups, updatable, drawable)
+    PowerUpShield.containers = (powerups, updatable, drawable)
     PowerUpSpawner.containers = (updatable)
 
     # Delta time clock
@@ -81,18 +83,24 @@ def main():
         for asteroid in asteroids:
             # Check player-asteroid collisions
             if player_instance.collides_with(asteroid):
-                player_instance.lives -= 1
-                if player_instance.lives <= 0:
-                    log_event("player_hit")
-                    print("Gamer Over!")
-                    sys.exit()
+                if player_instance.shield_active:
+                    log_event("asteroid_shielded")
+                    asteroid.split(score)
+                    player_instance.shield_timer -= 1.0  # Reduce shield time on hit
                 else:
-                    log_event("player_hit")
-                    # Reset player position
-                    player_instance.position = pygame.Vector2(
-                        SCREEN_CENTRE_X, SCREEN_CENTRE_Y
-                    )
-                    player_instance.velocity = pygame.Vector2(0, 0)
+                    player_instance.lives -= 1
+
+                    if player_instance.lives <= 0:
+                        log_event("player_hit")
+                        print("Gamer Over!")
+                        sys.exit()
+                    else:
+                        log_event("player_hit")
+                        # Reset player position
+                        player_instance.position = pygame.Vector2(
+                            SCREEN_CENTRE_X, SCREEN_CENTRE_Y
+                        )
+                        player_instance.velocity = pygame.Vector2(0, 0)
 
             # Check shot-asteroid collisions
             for shot in shots:
@@ -111,6 +119,10 @@ def main():
         player_stats_text = (f"Score: {score.points}\n"
                          f"Lives: {player_instance.lives}\n"
                          f"Weapon: {player_instance.weapon_name}")
+        if player_instance.speed_up_active:
+            player_stats_text += f"\nSpeed Boost: {player_instance.speed_up_timer:.1f}s"
+        if player_instance.shield_active:
+            player_stats_text += f"\nShield: {player_instance.shield_timer:.1f}s"
         
         # Render fonts
         for i, line in enumerate(player_stats_text.split("\n")):

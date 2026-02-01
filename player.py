@@ -10,10 +10,12 @@ class Player(CircleShape):
         self.rotation = 0  # in degrees
         self.cooldown_timer = 0  # time until next shot can be fired
         self.speed_up_timer = 0  # time remaining for speed power-up
+        self.shield_timer = 0  # time remaining for shield power-up
         self.weapon = weapon  # Placeholder for weapon type
         self.lives = PLAYER_START_LIVES
         self.speed = PLAYER_SPEED
         self.speed_up_active = False
+        self.shield_active = False
 
     @property
     def weapon_name(self):
@@ -29,6 +31,14 @@ class Player(CircleShape):
     
     def draw(self, screen):
         pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
+        if self.shield_active:
+            pygame.draw.circle(
+                screen, # Surface
+                "blue", # Colour
+                (self.position.x, self.position.y), # Center
+                self.radius + 5, # Radius
+                LINE_WIDTH # Line width
+                )
 
     def rotate(self, dt):
         self.rotation += PLAYER_TURN_SPEED * dt
@@ -45,6 +55,12 @@ class Player(CircleShape):
         if self.speed_up_timer < 0:
             self.speed = PLAYER_SPEED
             self.speed_up_active = False
+
+        # Reduce shield timer
+        if self.shield_active:
+            self.shield_timer -= dt
+        if self.shield_timer < 0:
+            self.shield_active = False
 
         # Rotate player based on key presses
         if keys[pygame.K_a]:    # Rotate left
